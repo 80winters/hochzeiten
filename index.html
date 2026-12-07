@@ -324,6 +324,9 @@ html.lenis,html.lenis body{height:auto}
 .bgimg.has-pl::before{display:none}
 #fragen.fixbg > .pl{top:calc(var(--bgh) * -.17);bottom:auto;height:var(--bgh)}
 .hbg{transform:translate3d(0,0,0);backface-visibility:hidden}
+/* Titelbild-Parallax: am Handy direkt vom Browser gerechnet (scroll-getrieben, läuft im Compositor statt per Skript) */
+@keyframes hpar{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,45lvh,0)}}
+@supports (animation-timeline: scroll()){@media(prefers-reduced-motion:no-preference){.hbg{animation:hpar linear both;animation-timeline:scroll(root block);animation-range:0 100lvh}}}
 </style>
 <link rel="preload" as="image" href="img/hero-1.webp?v=6" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-1-m.webp?v=6" media="(max-width:700px)" fetchpriority="high">
@@ -553,7 +556,7 @@ html.lenis,html.lenis body{height:auto}
     /* Parallax: eine Schleife pro Bild, liest nur die Scrollposition und setzt transform direkt (ruckelt nicht am Handy) */
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var items=[].slice.call(document.querySelectorAll('.bgimg:not(.bg-hero)')).map(function(el){var d=document.createElement('div');d.className='pl';d.setAttribute('aria-hidden','true');el.insertBefore(d,el.firstChild);el.classList.add('has-pl');return {el:el,pl:d,top:0,h:0}});
-    var hb=document.querySelector('.hbg'),hh=document.querySelector('.bg-hero'),hH=0,vh=innerHeight,last=-1;
+    var hb=(window.CSS&&CSS.supports('animation-timeline: scroll()'))||matchMedia('(pointer: coarse)').matches?null:document.querySelector('.hbg'),hh=document.querySelector('.bg-hero'),hH=0,vh=innerHeight,last=-1;
     function measure(){vh=innerHeight;var y=window.scrollY;items.forEach(function(it){var r=it.el.getBoundingClientRect();it.top=r.top+y;it.h=r.height});hH=hh?hh.offsetHeight:0;last=-1}
     function frame(){var y=window.scrollY;if(y!==last){last=y;
       for(var i=0;i<items.length;i++){var it=items[i],rt=it.top-y;if(rt+it.h<-300||rt>vh+300)continue;var py=-(rt+it.h/2-vh/2)*0.2,lim=it.h*0.24;if(py>lim)py=lim;if(py<-lim)py=-lim;it.pl.style.transform='translate3d(0,'+py.toFixed(1)+'px,0)'}
