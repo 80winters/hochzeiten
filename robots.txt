@@ -1,25 +1,77 @@
-# Link-Vorschauen erlauben (Facebook, WhatsApp, LinkedIn, X, Telegram, iMessage), Suchmaschinen weiter draußen.
-# Die Seite hat zusätzlich <meta name="robots" content="noindex,nofollow">.
-User-agent: facebookexternalhit
+# Suchmaschinen und KI-Suchdienste ausdrücklich zugelassen (seit 17.12.2026).
+User-agent: Googlebot
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
-User-agent: Facebot
+User-agent: Google-Extended
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
-User-agent: WhatsApp
+User-agent: Bingbot
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
-User-agent: LinkedInBot
+User-agent: GPTBot
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
-User-agent: Twitterbot
+User-agent: OAI-SearchBot
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
-User-agent: TelegramBot
+User-agent: ChatGPT-User
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
 User-agent: Applebot
 Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
 
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /handytest.html
+Disallow: /variante.html
+
+Sitemap: https://hochzeiten.neverdaless.com/sitemap.xml
